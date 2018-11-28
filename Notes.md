@@ -1,32 +1,42 @@
-Welcome to the XUnit-Test-Samples wiki!
-
-
-
-
-XUnit notes
+# XUnit notes
 
 
 XUnit is the default framework of .net core
 
-----------
+***
+
 
 Basic Test Setup:
 
-using System; using Xunit;  namespace Calculations.Tests {     public class CalculatorTest     {         [Fact]         public void TestAdd()          {          }     } } 
---------
+    using System; 
+    using Xunit;
+
+      namespace Calculations.Tests  {     
+        public class CalculatorTest
+        {         
+            [Fact]         
+            public void TestAdd()          
+            {          
+                ...
+            }     
+        }} 
+
+***
 
 Add [Fact] voids
 
----
 
 Known issues:
 
-Solve for the missing "main" error:
+> Solve for the missing "main" error:
 
-All you have to do is select the project in solution explorer. Right click select properties from bottom
-Then on Application tab on top look for "Output type" underneath of which there is dropdown with option "Console .." change it to "Class Library"
+> All you have to do is select the project in solution explorer. Right click select properties from bottom
+> Then on Application tab on top look for "Output type" underneath of which there is dropdown with option "Console .." change it to "Class Library"
 
----
+
+***
+
+### Jenkins Notes
 
 Notes for running XUnit unit tests on jenkins:
 
@@ -37,66 +47,68 @@ xunit.runner.console
 
 Then run command:
 
-$ dotnet test
+    $ dotnet test
 
 The output:
 
-Build started, please wait...
-Build completed.
+    Build started, please wait...
+    Build completed.
 
-Test run for /..xxx.../ Calculations.Tests.dll(.NETCoreApp,Version=v2.1)
-Microsoft (R) Test Execution Command Line Tool Version 15.8.0
-Copyright (c) Microsoft Corporation.  All rights reserved.
+    Test run for /..xxx.../ Calculations.Tests.dll(.NETCoreApp,Version=v2.1)
+    Microsoft (R) Test Execution Command Line Tool Version 15.8.0
+    Copyright (c) Microsoft Corporation.  All rights reserved.
 
-Starting test execution, please wait...
+    Starting test execution, please wait...
 
-Total tests: 2. Passed: 2. Failed: 0. Skipped: 0.
-Test Run Successful.
-Test execution time: 3.6141 Seconds
+    Total tests: 2. Passed: 2. Failed: 0. Skipped: 0.
+    Test Run Successful.
+    Test execution time: 3.6141 Seconds
 
 
-------
+***
 
-Phases of unit testing:
+### Structure of unit tests:
 
-Arrange
-Act
-Assert
+1. Arrange
+1. Act
+1. Assert
 
------
 
-Naming convention for tests:
+***
 
-Method_ThePredicateWhatValuesOrCircumstance_ReturnsX
+### Naming convention for tests
+
+When naming your test methods in your test classes:
+
+    Method_ThePredicateWhatValuesOrCircumstance_ReturnsX
 
 eg
 
-Add_GivenTwoValues_ReturnsInt()
+    Add_GivenTwoValues_ReturnsInt()
 
+***
 
-------
-
+### Assertion notes
 
 Asserting Collections
 
-Assert.All(nums, n => Assert.NotEqual(0, n));
-
+    Assert.All(nums, n => Assert.NotEqual(0, n));
 
 Range
 
 Assert for within a range:
 
-Assert.Range(value, low, high);
+    Assert.Range(value, low, high);
 
 eg
-var value = 5;
-Assert.Range(value, 0, 10);
+
+    var value = 5;
+    Assert.Range(value, 0, 10);
+
  Exceptions:
 
-var customer = new Customer();
-Assert.Throws<ExceptionType>(() => customer.GetOrderByName);
-
-
+    var customer = new Customer();
+    Assert.Throws<ExceptionType>(() => customer.GetOrderByName);
 
 Asserting object Types:
 
@@ -105,11 +117,10 @@ Check an object is the right object type with Assert.IsType<XType>(obj);
 You can also assign the result to a variable and do further asserts
 
 eg
-var cust = new CreateCustomer(101);
-var loyalCustomerInst = Assert.IsType<LoyalCustomer>(cust);
-Assert.Equals(10, loyalCustomerInst.discount);
 
-
+    var cust = new CreateCustomer(101);
+    var loyalCustomerInst = Assert.IsType<LoyalCustomer>(cust);
+    Assert.Equals(10, loyalCustomerInst.discount);
 
 ------
 
