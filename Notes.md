@@ -499,6 +499,8 @@ After strict mode:
 
 Mock the DB Context:
 
+**Note: You have to install "Microsoft.EntityFrameworkCore.InMemory" via nugget to use "UseInMemoryDatabase".**
+
     public void ShouldReturnAllCustomers()
     {
 
